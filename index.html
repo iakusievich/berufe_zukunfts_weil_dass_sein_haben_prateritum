@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Berufe &amp; Zukunfts-Check: Was passt zu mir? (Deutsch A2)</title>
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS & RESET (Editorial Career Studio / Minimalist Notebook)
+       ===================================================================== */
+    :root {
+      --bg: #F7F6F2;
+      --surface: #FFFFFF;
+      --surface-soft: #F1EFE9;
+      --border: #E2DFD7;
+      --border-strong: #CFCBC0;
+      --text: #1E293B;
+      --text-muted: #5B6678;
+      --navy: #1E3A5F;
+      --navy-light: #EEF3F8;
+      --navy-hover: #152B47;
+      --amber: #D97706;
+      --amber-light: #FEF3C7;
+      --amber-soft: #FFFBEB;
+      --sage: #059669;
+      --sage-light: #ECFDF5;
+      --sage-border: #A7F3D0;
+      --danger: #DC2626;
+      --danger-light: #FEF2F2;
+      --danger-border: #FECACA;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.06);
+      --sidebar-w: 270px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =====================================================================
+       APP SHELL: STICKY SIDEBAR + MAIN CONTENT
+       ===================================================================== */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 20px 14px;
+      z-index: 40;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      padding: 4px 10px 14px 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .brand-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: var(--navy-light);
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .brand h1 {
+      font-size: 15px;
+      line-height: 1.3;
+      margin: 0;
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .brand p {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin: 4px 0 0 0;
+    }
+
+    /* Progress Bar inside sidebar */
+    .progress-wrap {
+      padding: 0 10px 12px 10px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      height: 6px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 8.33%;
+      background: linear-gradient(90deg, var(--navy), var(--amber));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .stage-nav {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding-right: 2px;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .nav-btn:hover {
+      background: var(--surface-soft);
+    }
+
+    .nav-btn.active {
+      background: var(--navy-light);
+      border-color: #CBD9E8;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .nav-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-btn.active .nav-num {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .nav-btn.done .nav-num {
+      background: var(--sage);
+      color: #FFFFFF;
+    }
+
+    /* Sidebar Footer Controls */
+    .sidebar-footer {
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .teacher-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .teacher-toggle:hover {
+      background: var(--surface-soft);
+    }
+
+    .teacher-toggle.on {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: #92400E;
+    }
+
+    .toggle-pill {
+      width: 34px;
+      height: 18px;
+      border-radius: 999px;
+      background: #CBD5E1;
+      position: relative;
+      transition: background 0.2s ease;
+    }
+
+    .toggle-pill::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      transition: transform 0.2s ease;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+
+    .teacher-toggle.on .toggle-pill {
+      background: var(--amber);
+    }
+
+    .teacher-toggle.on .toggle-pill::after {
+      transform: translateX(16px);
+    }
+
+    /* Mobile Header */
+    .mobile-bar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mobile-bar select {
+      flex: 1;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--bg);
+    }
+
+    /* Main Content Area */
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 32px 36px 80px 36px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .lesson-header {
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lesson-header .eyebrow {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--amber);
+      margin-bottom: 4px;
+    }
+
+    .lesson-header h2 {
+      font-size: 28px;
+      line-height: 1.2;
+      color: var(--navy);
+      margin: 0 0 6px 0;
+      font-weight: 800;
+    }
+
+    .lesson-header p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 14.5px;
+    }
+
+    /* Stage Sections */
+    .stage {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .stage.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .stage-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stage-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--navy);
+      background: var(--navy-light);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .stage-heading {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 6px 0 0 0;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-soft {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .card h4 {
+      margin: 0 0 6px 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+    /* Teacher Mode Box */
+    .teacher-tip {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-soft);
+      border: 1px solid #FCD34D;
+      border-left: 4px solid var(--amber);
+      color: #78350F;
+      font-size: 13px;
+    }
+
+    body.teacher-mode .teacher-tip {
+      display: block;
+    }
+
+    .teacher-tip strong {
+      color: #92400E;
+    }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-soft);
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      color: #FFFFFF;
+    }
+
+    .btn-amber:hover {
+      background: #B45309;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+    }
+
+    .score-pill.good {
+      background: var(--sage-light);
+      color: var(--sage);
+      border: 1px solid var(--sage-border);
+    }
+
+    .score-pill.warn {
+      background: var(--amber-light);
+      color: #92400E;
+    }
+
+    /* Form Controls */
+    input[type="text"], textarea, select {
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--text);
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    input[type="text"]:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--navy);
+      background: #F8FAFC;
+    }
+
+    .is-correct {
+      border-color: var(--sage) !important;
+      background: var(--sage-light) !important;
+      color: #065F46 !important;
+      font-weight: 600;
+    }
+
+    .is-wrong {
+      border-color: var(--danger) !important;
+      background: var(--danger-light) !important;
+      color: #991B1B !important;
+    }
+
+    /* Stage 1: Priority Cards */
+    .priority-card {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .priority-card:hover {
+      border-color: var(--navy);
+    }
+
+    .priority-card.level-1 { border-color: var(--border-strong); background: var(--surface-soft); }
+    .priority-card.level-2 { border-color: #93C5FD; background: #EFF6FF; }
+    .priority-card.level-3 { border-color: var(--amber); background: var(--amber-soft); }
+
+    .stars {
+      font-size: 14px;
+      color: var(--amber);
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    /* Stage 2: Job Teaser Cards */
+    .job-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      background: #FFFFFF;
+      border-top: 4px solid var(--navy);
+    }
+
+    .job-card.amber-top { border-top-color: var(--amber); }
+
+    /* Stage 3: Flip Vocabulary Cards */
+    .vocab-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .vocab-card:hover {
+      border-color: var(--navy);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .vocab-card.revealed {
+      background: var(--navy-light);
+      border-color: #B6CBE0;
+    }
+
+    .vocab-word {
+      font-weight: 800;
+      font-size: 14.5px;
+      color: var(--navy);
+    }
+
+    .vocab-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .vocab-def {
+      display: none;
+      font-size: 12.5px;
+      color: var(--text);
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed #B6CBE0;
+    }
+
+    .vocab-card.revealed .vocab-def { display: block; }
+    .vocab-card.revealed .vocab-hint { display: none; }
+
+    /* Stage 5: Reading Text */
+    .reading-article {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--navy);
+      border-radius: var(--radius-md);
+      padding: 22px 26px;
+      font-size: 15.5px;
+      line-height: 1.8;
+    }
+
+    .hl-vocab {
+      transition: background 0.15s ease;
+      border-radius: 4px;
+      padding: 0 2px;
+    }
+
+    body.show-highlights .hl-vocab {
+      background: var(--amber-light);
+      border-bottom: 1.5px solid var(--amber);
+      font-weight: 600;
+      cursor: help;
+    }
+
+    body.show-highlights .hl-gram {
+      background: var(--navy-light);
+      border-bottom: 1.5px solid var(--navy);
+      font-weight: 600;
+      padding: 0 2px;
+      border-radius: 4px;
+    }
+
+    /* Stage 7 & 9: Grammar Rule Cards & Tables */
+    .rule-box {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      margin-bottom: 16px;
+    }
+
+    .rule-formula {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+
+    .chip {
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .chip-amber {
+      background: var(--amber);
+      color: #FFFFFF;
+    }
+
+    table.conj-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    table.conj-table th, table.conj-table td {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+
+    table.conj-table th {
+      background: var(--navy-light);
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    /* Exercise Rows */
+    .ex-list {
+      margin: 10px 0 0 0;
+      padding-left: 20px;
+    }
+
+    .ex-list li {
+      margin-bottom: 10px;
+    }
+
+    .inline-input {
+      width: 130px;
+      text-align: center;
+      padding: 4px 8px;
+      margin: 0 3px;
+    }
+
+    .wide-input {
+      width: 100%;
+      margin-top: 6px;
+    }
+
+    /* Richtig / Falsch Buttons */
+    .tf-group {
+      display: inline-flex;
+      gap: 6px;
+      margin-left: 8px;
+    }
+
+    .tf-btn {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .tf-btn.selected {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .tf-btn.ok {
+      background: var(--sage);
+      color: #FFFFFF;
+      border-color: var(--sage);
+    }
+
+    .tf-btn.bad {
+      background: var(--danger);
+      color: #FFFFFF;
+      border-color: var(--danger);
+    }
+
+    /* Stage Bottom Navigation */
+    .stage-pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      display: none;
+      z-index: 100;
+    }
+
+    .toast.show { display: block; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .app-shell { flex-direction: column; }
+      .sidebar { display: none; }
+      .mobile-bar { display: flex; }
+      .main { padding: 20px 16px 64px 16px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .lesson-header h2 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile Top Bar -->
+  <div class="mobile-bar">
+    <select id="mobileStageSelect" onchange="goToStage(Number(this.value))" aria-label="Phase wählen"></select>
+    <button class="btn btn-secondary" onclick="toggleTeacherMode()" id="mobileTeacherBtn" style="padding:7px 10px;font-size:12px;">Teacher Mode</button>
+  </div>
+
+  <div class="app-shell">
+    <!-- Sticky Left Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-badge">Deutsch A2 • Teen Studio</span>
+        <h1>Berufe &amp; Zukunfts-Check</h1>
+        <p>Was passt zu mir?</p>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>Unterrichtsfortschritt</span>
+          <span id="progressText">1 / 12</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <nav class="stage-nav" id="sidebarNav" aria-label="12 Unterrichtsphasen"></nav>
+
+      <div class="sidebar-footer">
+        <button class="teacher-toggle" id="teacherToggle" onclick="toggleTeacherMode()" type="button">
+          <span>🎓 Teacher Mode</span>
+          <span class="toggle-pill"></span>
+        </button>
+        <button class="btn btn-secondary" style="width:100%;justify-content:center;font-size:12px;" onclick="resetAll()">
+          ↺ Alles zurücksetzen
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main">
+      <header class="lesson-header">
+        <div class="eyebrow">Interaktive Deutschlektion • Niveau A2</div>
+        <h2>Berufe &amp; Zukunfts-Check: Was passt zu mir?</h2>
+        <p>Jobs &amp; Arbeitswelt • Nebensätze mit <strong>weil</strong> &amp; <strong>dass</strong> • <strong>sein / haben</strong> im Präteritum</p>
+      </header>
+
+      <!-- STAGE 1: WARM-UP -->
+      <section class="stage active" data-stage="1">
+        <div class="stage-title-row">
+          <div>
+            <span class="stage-tag">Phase 1 von 12 • 5 Min</span>
+            <h3 class="stage-heading">Blitz-Check: Was ist dir wichtig im Job?</h3>
+          </div>
+        </div>
+
+        <div class="card">
+          <p class="muted" style="margin-top:0;">Klicke auf jede Karte, um deine Priorität zu bewerten: <strong>1 Stern</strong> (egal) → <strong>2 Sterne</strong> (ganz wichtig) → <strong>3 Sterne</strong> (super wichtig!).</p>
+          <div class="grid-2" id="priorityGrid"></div>
+
+          <div class="card-soft" style="margin-top:18px;margin-bottom:0;">
+            <h4>💬 Kurze Start-Fragen (Sprechen)</h4>
+            <ul style="margin:6px 0 0 0;padding-left:20px;font-size:14px;">
+              <li>Was ist deine <strong>Nummer 1</strong>? Warum ist dir das wichtig?</li>
+              <li>Was findest du im Job gar nicht gut oder langweilig?</li>
+            </ul>
+          </div>
+
+          <div class="teacher-tip">
+            <strong>Teacher Tip:</strong> Keep this light and fast (max 5 minutes). Do not correct grammar heavily yet—just invite reactions and build energy. You can already echo simple answers with <em>„Aha, dir ist … wichtig!“</em>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 2: LEAD-IN -->
+      <section class="stage" data-stage="2">
+        <div class="stage-title-row">
+          <div>
+            <span class="stage-tag">Phase 2 von 12 • 5 Min</span>
+            <h3 class="stage-heading">Berufe heute &amp; früher</h3>
+          </div>
+        </div>
+
+        <div class="card">
+          <p class="muted" style="margin-top:0;">Schau dir diese 4 Berufe an. Welcher Beruf ist modern, welcher ist klassisch?</p>
+          <div class="grid-2">
+            <div class="job-card">
+              <h3>📱 Content Creator</h3>
+              <p class="muted" style="margin:0;">Videos drehen, schneiden, posten, mit der Community sprechen und Trends testen.</p>
+            </div>
+            <div class="job-card amber-top">
+              <h3>🐾 Tierärztin / Tierarzt</h3>
+              <p class="muted" style="margin:0;">Kranke Tiere untersuchen, ihnen helfen und mit den Tierbesitzern sprechen.</p>
+            </div>
+            <div class="job-card amber-top">
+              <h3>🎮 Game-Entwickler/in</h3>
+              <p class="muted" style="margin:0;">Neue Computerspiele planen, programmieren, testen und kreativ sein.</p>
+            </div>
+            <div class="job-card">
+              <h3>☕ Barista / Café-Manager/in</h3>
+              <p class="muted" style="margin:0;">Kaffee machen, Kunden bedienen, im Team arbeiten und den Tag organisieren.</p>
+            </div>
+          </div>
+
+          <div class="card-soft" style="margin-top:16px;margin-bottom:0;">
+            <h4>🗣️ Diskussion</h4>
+            <ul style="margin:6px 0 0 0;padding-left:20px;font-size:14px;">
+              <li>Welcher Beruf ist am stressigsten? Welcher am kreativsten?</li>
+              <li>Welcher Beruf passt gut zu einem Teenager (als Nebenjob)?</li>
+              <li>Welche Berufe gab es früher nicht?</li>
+            </ul>
+          </div>
+
+          <div class="teacher-tip">
+            <strong>Teacher Tip:</strong> Transition smoothly to vocabulary by highlighting the student's ideas: <em>„Du findest Barista stressig? Gute Idee — schauen wir uns jetzt wichtige Wörter rund um Jobs an!“</em>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 3: VOCABULARY -->
+      <section class="stage" data-stage="3">
+        <div class="stage-title-row">
+          <div>
+            <span class="stage-tag">Phase 3 von 12 • 15 Min</span>
+            <h3 class="stage-heading">Wortschatz im Kontext + 3 Übungen</h3>
+          </div>
+          <button class="btn btn-secondary" onclick="revealAllVocab()">Alle Karten öffnen / schließen</button>
+        </div>
+
+        <!-- Vocabulary Context Cards -->
+        <div class="card">
+          <h3>12 wichtige Job-Wörter (klicken zum Umdrehen)</h3>
+          <div class="grid-3" id="vocabGrid"></div>
+          <div class="teacher-tip">
+            <strong>Teacher Tip:</strong> Have the student read 3–4 words aloud with their article (der/die/das). Ask for quick personal associations: <em>„Kennst du jemanden mit viel Verantwortung?“</em>
+          </div>
+        </div>
+
+        <!-- Controlled: Matching -->
+        <div class="card">
+          <h3>A) Controlled: Wort &amp; Definition zuordnen</h3>
+          <p class="muted" style="margin-top:0;">Wähle für jeden Begriff die passende einfache Definition.</p>
+          <div id="matchContainer" class="grid-2" style="gap:10px;"></div>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="checkMatching()">✓ Prüfen</button>
+            <span class="score-pill" id="matchScore">Noch nicht geprüft</span>
+          </div>
+          <div class="teacher-tip">
+            <strong>Key:</strong> 1-b • 2-d • 3-a • 4-f • 5-c • 6-e • 7-h • 8-g (der Traumberuf, die Ausbildung, das Praktikum, verdienen, die Schicht, der Kunde, die Verantwortung, abwechslungsreich).
+          </div>
+        </div>
+
+        <!-- Semi-controlled: Gap-fill -->
+        <div class="card">
+          <h3>B) Semi-controlled: Lückentext „Lukas macht ein Praktikum“</h3>
+          <p class="muted" style="margin-top:0;">Wortbank: <em>Praktikum • Schicht • Kunden • abwechslungsreich • stressig • Chefin • Team • verdienen</em></p>
+          <p style="line-height:2;font-size:14.5px;">
+            Lukas ist 16 und macht in den Ferien ein
+            <input type="text" class="inline-input lukas-inp" data-ans="Praktikum" />
+            in einem Sportgeschäft. Seine
+            <input type="text" class="inline-input lukas-inp" data-ans="Chefin" />
+            ist sehr nett, und die Arbeit im
+            <input type="text" class="inline-input lukas-inp" data-ans="Team" />
+            macht ihm Spaß. Jeden Tag berät er viele
+            <input type="text" class="inline-input lukas-inp" data-ans="Kunden" />
+            und hilft im Lager. Der Job ist sehr
+            <input type="text" class="inline-input lukas-inp" data-ans="abwechslungsreich" />,
+            aber am Samstag auch ein bisschen
+            <input type="text" class="inline-input lukas-inp" data-ans="stressig" />.
+            Seine
+            <input type="text" class="inline-input lukas-inp" data-ans="Schicht" />
+            dauert von 9 bis 15 Uhr. Er möchte später gut
+            <input type="text" class="inline-input lukas-inp" data-ans="verdienen" />
+            und vielleicht eine Ausbildung im Sportbereich machen.
+          </p>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="checkLukas()">✓ Prüfen</button>
+            <span class="score-pill" id="lukasScore">Noch nicht geprüft</span>
+          </div>
+          <div class="teacher-tip">
+            <strong>Key:</strong> Praktikum • Chefin • Team • Kunden • abwechslungsreich • stressig • Schicht • verdienen.
+          </div>
+        </div>
+
+        <!-- Freer: Mini Profile Builder -->
+        <div class="card">
+          <h3>C) Freer: Dein Wunsch-Job-Profil</h3>
+          <p class="muted" style="margin-top:0;">Fülle das Profil aus. Benutze mindestens <strong>4 neue Wörter</strong> aus der Liste oben!</p>
+          <div class="grid-2">
+            <div>
+              <label style="font-size:12.5px;font-weight:700;color:var(--navy);">Mein Wunsch-Beruf</label>
+              <input type="text" class="wide-input" placeholder="z. B. Grafikdesigner/in" />
+            </div>
+            <div>
+              <label style="font-size:12.5px;font-weight:700;color:var(--navy);">Arbeitsort</label>
+              <input type="text" class="wide-input" placeholder="z. B. im Büro / von zu Hause" />
+            </div>
+            <div>
+              <label style="font-size:12.5px;font-weight:700;color:var(--navy);">Typische Tätigkeiten</label>
+              <textarea rows="2" class="wide-input" placeholder="Was macht man dort? (mit Kunden sprechen, im Team arbeiten...)"></textarea>
+            </div>
+            <div>
+              <label style="font-size:12.5px;font-weight:700;color:var(--navy);">Warum passt das zu mir?</label>
+              <textarea rows="2" class="wide-input" placeholder="Ich finde den Job gut, weil er abwechslungsreich ist..."></textarea>
+            </div>
+          </div>
+          <div class="teacher-tip">
+            <strong>Teacher Tip:</strong> Praise creative answers and gently note any new vocabulary the student successfully uses.
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 4: PRE-READING -->
+      <section class="stage" data-stage="4">
+        <div class="stage-title-row">
+          <div>
+            <span class="stage-tag">Phase 4 von 12 • 3 Min</span>
+            <h3 class="stage-heading">Vor dem Lesen: Rate mal!</h3>
+          </div>
+        </div>
+
+        <div class="card">
+          <p style="margin-top:0;">Gleich liest du einen Text von <strong>Emma (16)</strong>. Sie hat einen Nebenjob in einer kleinen <strong>Bäckerei mit Café</strong>. Was denkst du — was stimmt? Kreuze an!</p>
+          <div class="card-soft" style="display:flex;flex-direction:column;gap:10px;margin-bottom:0;">
+            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+              <input type="checkbox" /> Emma arbeitet jeden Montag und Dienstag morgens.
+            </label>
+            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+              <input type="checkbox" /> Am ersten Arbeitstag war alles ruhig und langweilig.
+            </label>
+            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+              <input type="checkbox" /> Ihre Chefin ist sehr streng und unfreundlich.
+            </label>
+            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+              <input type="checkbox" /> Emma möchte später für immer in der Bäckerei arbeiten.
+            </label>
+            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+              <input type="checkbox" /> Sie lernt dort, selbstständig zu arbeiten und Verantwortung zu übernehmen.
+            </label>
+          </div>
+          <div class="teacher-tip">
+            <strong>Teacher Tip:</strong> Don't give away the answers yet! After reading in Stage 5, quickly check which predictions were right.
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 5: READING -->
+      <section class="stage" data-stage="5">
+        <div class="stage-title-row">
+          <div>
+            <span class="stage-tag">Phase 5 von 12 • 8 Min</span>
+            <h3 class="stage-heading">Lesen: Mein erster Nebenjob — Chaos oder Traum?</h3>
+          </div>
+          <button class="btn btn-secondary" onclick="toggleHighlights()" id="hlBtn">✨ Wörter &amp; Grammatik markieren</button>
+        </div>
+
+        <div class="card">
+          <div class="reading-article">
+            <h3 style="margin-top:0;color:var(--navy);">Mein erster Nebenjob: Chaos oder Traum?</h3>
+            <p>
+              Hallo! Ich bin Emma, 16 Jahre alt. Seit drei Monaten arbeite ich am Samstag in einer kleinen Bäckerei mit Café. Mein erster Arbeitstag <span class="hl-gram">war</span> total aufregend, aber auch ein bisschen <span class="hl-vocab" title="стресовий">stressig</span>. Ich <span class="hl-gram">hatte</span> am Anfang große Angst, <span class="hl-gram">dass</span> ich etwas vergesse. Zum Glück <span class="hl-gram">waren</span> meine Kollegen super nett!
+            </p>
+            <p>
+              Meine <span class="hl-vocab" title="зміна">Schicht</span> beginnt um 7 Uhr morgens. Ich bediene die <span class="hl-vocab" title="клієнти">Kunden</span>, mache Kaffee und räume die Tische auf. Ich mag den Job, <span class="hl-gram">weil</span> er sehr <span class="hl-vocab" title="різноманітний">abwechslungsreich</span> ist. Außerdem habe ich viel <span class="hl-vocab" title="відповідальність">Verantwortung</span> und arbeite <span class="hl-vocab" title="самостійно">selbstständig</span>. Meine <span class="hl-vocab" title="керівниця">Chefin</span> sagt, <span class="hl-gram">dass</span> ich gut im <span class="hl-vocab" title="команда">Team</span> arbeiten kann.
+            </p>
+            <p style="margin-bottom:0;">
+              Trotzdem ist Bäckerei nicht mein <span class="hl-vocab" title="робота мрії">Traumberuf</span>. Nach der Schule möchte ich eine <span class="hl-vocab" title="професійна освіта">Ausbildung</span> als Fotografin machen, <span class="hl-gram">weil</span> ich kreativ bin. Aber das Geld ist toll — und ich weiß jetzt, <span class="hl-gram">dass</span> Arbeit auch richtig Spaß machen kann!
+            </p>
+          </div>
+          <p class="muted" style="margin:10px 0 0 0;font-size:12.5px;">💡 Tipp: Klicke oben auf „Wörter &amp; Grammatik markieren“, um Job-Vokabeln (gelb) und <em>weil / dass / war / hatte</em> (blau) hervorzuheben.</p>
+          <div class="teacher-tip">
+            <strong>Teacher Tip:</strong> Read aloud once or let the student read paragraph by paragraph. Pause briefly to ask: <em>„Was hast du verstanden?“</em> rather than translating every single word.
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 6: POST-READING -->
+      <section class="stage" data-stage="6">
+        <div class="stage-title-row">
+          <div>
+            <span class="stage-tag">Phase 6 von 12 • 7 Min</span>
+            <h3 class="stage-heading">Nach dem Lesen: Verstehen &amp; Meinung</h3>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>A) Richtig oder Falsch?</h3>
+          <div id="rfList" style="display:flex;flex-direction:column;gap:10px;margin-top:10px;"></div>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="checkRF()">✓ Prüfen</button>
+            <span class="score-pill" id="rfScore">Noch nicht geprüft</span>
+          </div>
+          <div class="teacher-tip">
+            <strong>Key:</strong> 1. Falsch (am Samstag) • 2. Richtig • 3. Richtig • 4. Falsch (um 7 Uhr morgens) • 5. Richtig • 6. Falsch (als Fotografin).
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>B) 3 offene Fragen (Mündlich oder Notizen)</h3>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div>
+              <strong>1.</strong> Warum mag Emma ihren Nebenjob in der Bäckerei?
+              <textarea rows="2" class="wide-input" placeholder="Notiz..."></textarea>
+            </div>
+            <div>
+              <strong>2.</strong> Möchtest du auch einen Nebenjob am Wochenende haben? Wo?
+              <textarea rows="2" class="wide-input" placeholder="Notiz..."></textarea>
+            </div>
+            <div>
+              <strong>3.</strong> Was findest du an Emmas Job leicht und was schwer?
+              <textarea rows="2" class="wide-input" placeholder="Notiz..."></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 7: GRAMMATIK 1 (WEIL & DASS) -->
+      <section class="stage" data-stage="7">
+        <div class="stage-title-row">
+          <div>
+            <span class="stage-tag">Phase 7 von 12 • 15 Min</span>
+            <h3 class="stage-heading">Grammatik 1: Nebensätze mit <em>weil</em> &amp; <em>dass</em></h3>
+          </div>
+        </div>
+
+        <div class="rule-box">
+          <div style="font-size:12px;text-transform:uppercase;letter-spacing:0.08em;opacity:0.85;font-weight:700;">Die goldene Regel: Verb am Ende!</div>
+          <div class="rule-formula">
+            <span class="chip">Hauptsatz</span>
+            <span>,</span>
+            <span class="chip chip-amber">weil / dass</span>
+            <span class="chip">Subjekt</span>
+            <span class="chip">… (alles andere) …</span>
+            <span class="chip chip-amber">VERB am Ende!</span>
+          </div>
+          <div style="margin-top:14px;font-size:13.5px;line-height:1.7;opacity:0.95;">
+            <div>• <strong>weil</strong> (причина — чому?): <em>Ich mag den Job, <span style="color:#FCD34D;font-weight:700;">weil</span> er sehr abwechslungsreich <span style="color:#FCD34D;font-weight:700;">ist</span>.</em></div>
+            <div>• <strong>dass</strong> (зміст / думка — що?): <em>Ich weiß, <span style="color:#FCD34D;font-weight:700;">dass</span> Arbeit Spaß machen <span style="color:#FCD34D;font-weight:700;">kann</span>.</em></div>
+          </div>
+        </div>
+
+        <!-- Practice A: Word Order Dropdown -->
+        <div class="card">
+          <h3>Practice A (Controlled): Welche Satzstellung ist richtig?</h3>
+          <ol class="ex-list" id="weilOrderList"></ol>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="checkWeilOrder()">✓ Prüfen</button>
+            <span class="score-pill" id="weilOrderScore">Noch nicht geprüft</span>
+          </div>
+          <div class="teacher-tip">
+            <strong>Key:</strong> Remind the student: after <em>weil</em> or <em>dass</em>, the conjugated verb always jumps to the very end before the period!
+          </div>
+        </div>
+
+        <!-- Practice B: weil or dass -->
+        <div class="card">
+          <h3>Practice B (Controlled): <em>weil</em> oder <em>dass</em>?</h3>
+          <ol class="ex-list">
+            <li>Ich lerne Deutsch, <select class="wd-sel" data-ans="weil"><option value="">---</option><option value="weil">weil</option><option value="dass">dass</option></select> ich später in Berlin arbeiten möchte.</li>
+            <li>Meine Chefin sagt, <select class="wd-sel" data-ans="dass"><option value="">---</option><option value="weil">weil</option><option value="dass">dass</option></select> ich sehr pünktlich bin.</li>
+            <li>Wir arbeiten heute länger, <select class="wd-sel" data-ans="weil"><option value="">---</option><option value="weil">weil</option><option value="dass">dass</option></select> viele Kunden im Café sind.</li>
+            <li>Ich glaube, <select class="wd-sel" data-ans="dass"><option value="">---</option><option value="weil">weil</option><option value="dass">dass</option></select> Teamarbeit super wichtig ist.</li>
+            <li>Er findet den Job stressig, <select class="wd-sel" data-ans="weil"><option value="">---</option><option value="weil">weil</option><option value="dass">dass</option></select> die Schicht um 6 Uhr beginnt.</li>
+            <li>Emma weiß jetzt, <select class="wd-sel" data-ans="dass"><option value="">---</option><option value="weil">weil</option><option value="dass">dass</option></select> sie kreativ arbeiten will.</li>
+          </ol>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="checkWeilDass()">✓ Prüfen</button>
+            <span class="score-pill" id="wdScore">Noch nicht geprüft</span>
+          </div>
+          <div class="teacher-tip">
+            <strong>Key:</strong> 1. weil • 2. dass • 3. weil • 4. dass • 5. weil • 6. dass.
+          </div>
+        </div>
+
+        <!-- Practice C: Satz-Baukasten -->
+        <div class="card">
+          <h3>Practice C (Semi-controlled): Satz-Baukasten</h3>
+          <p class="muted" style="margin-top:0;">Verbinde die zwei Sätze mit <strong>weil</strong> oder <strong>dass</strong> (achte aufs Komma und Verb am Ende!):</p>
+          <ol class="ex-list">
+            <li>Ich suche einen Nebenjob. Ich brauche mehr Taschengeld. <em>(weil)</em>
+              <input type="text" class="wide-input sb-inp" data-ans="Ich suche einen Nebenjob, weil ich mehr Taschengeld brauche." placeholder="Ich suche einen Nebenjob, weil ..." />
+            </li>
+            <li>Ich hoffe. Der Job ist interessant. <em>(dass)</em>
+              <input type="text" class="wide-input sb-inp" data-ans="Ich hoffe, dass der Job interessant ist." placeholder="Ich hoffe, dass ..." />
+            </li>
+            <li>Lukas macht ein Praktikum. Er will Erfahrung sammeln. <em>(weil)</em>
+              <input type="text" class="wide-input sb-inp" data-ans="Lukas macht ein Praktikum, weil er Erfahrung sammeln will." placeholder="Lukas macht ein Praktikum, weil ..." />
+            </li>
+            <li>Alle wissen. Ein guter Chef hilft dem Team. <em>(dass)</em>
+              <input type="text" class="wide-input sb-inp" data-ans="Alle wissen, dass ein guter Chef dem Team hilft." placeholder="Alle wissen, dass ..." />
+            </li>
+            <li>Sie nimmt den Job nicht. Die Arbeitszeiten sind zu lang. <em>(weil)</em>
+              <input type="text" class="wide-input sb-inp" data-ans="Sie nimmt den Job nicht, weil die Arbeitszeiten zu lang sind." placeholder="Sie nimmt den Job nicht, weil ..." />
+            </li>
+          </ol>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="checkSB()">✓ Prüfen</button>
+            <button class="btn btn-secondary" onclick="showSBAnswers()">Lösungen zeigen</button>
+            <span class="score-pill" id="sbScore">Noch nicht geprüft</span>
+          </div>
+        </div>
+
+        <!-- Practice D: Grammatik-Detektiv -->
+        <div class="card">
+          <h3>Practice D: Grammatik-Detektiv (5 Fehler finden!)</h3>
+          <p class="muted" style="margin-top:0;">In jedem Satz steht das Verb falsch. Schreibe den richtigen Nebensatz!</p>
+          <ol class="ex-list">
+            <li>Ich mag meinen Job, <strong>weil er ist abwechslungsreich</strong>.
+              <input type="text" class="wide-input gd1-inp" data-ans="weil er abwechslungsreich ist" placeholder="weil er ..." />
+            </li>
+            <li>Mein Lehrer sagt, <strong>dass ich habe Talent für Musik</strong>.
+              <input type="text" class="wide-input gd1-inp" data-ans="dass ich Talent für Musik habe" placeholder="dass ich ..." />
+            </li>
+            <li>Sie geht früher nach Hause, <strong>weil sie ist heute müde</strong>.
+              <input type="text" class="wide-input gd1-inp" data-ans="weil sie heute müde ist" placeholder="weil sie ..." />
+            </li>
+            <li>Ich glaube, <strong>dass die Ausbildung dauert drei Jahre</strong>.
+              <input type="text" class="wide-input gd1-inp" data-ans="dass die Ausbildung drei Jahre dauert" placeholder="dass die Ausbildung ..." />
+            </li>
+            <li>Er kauft einen neuen Laptop, <strong>weil er arbeitet oft von zu Hause</strong>.
+              <input type="text" class="wide-input gd1-inp" data-ans="weil er oft von zu Hause arbeitet" placeholder="weil er ..." />
+            </li>
+          </ol>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="checkGD1()">✓ Prüfen</button>
+            <span class="score-pill" id="gd1Score">Noch nicht geprüft</span>
+          </div>
+          <div class="teacher-tip">
+            <strong>Key:</strong> 1. weil er abwechslungsreich ist • 2. dass ich Talent für Musik habe • 3. weil sie heute müde ist • 4. dass die Ausbildung drei Jahre dauert • 5. weil er oft von zu Hause arbeitet.
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 8: SPEAKING 1 -->
+      <section class="stage" data-stage="8">
+        <div class="stage-title-row">
+          <div>
+            <span class="stage-tag">Phase 8 von 12 • 6 Min</span>
+            <h3 class="stage-heading">Speaking 1: Mein Job-Ranking</h3>
+          </div>
+        </div>
+
+        <div class="card">
+          <p class="muted" style="margin-top:0;">Wähle eine Job-Karte und sprich frei mit den Satzanfängen!</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;" id="speakingJobChips"></div>
+
+          <div class="card-soft">
+            <h4 style="color:var(--navy);margin-bottom:8px;">Ausgewählter Beruf: <span id="selectedJobLabel" style="color:var(--amber);">Fotograf/in</span></h4>
+            <ul style="margin:0;padding-left:20px;line-height:2;font-size:15px;">
+              <li>„Ich finde <strong class="dyn-job">Fotograf/in</strong> super, <strong>weil</strong> …“</li>
+              <li>„Ich glaube, <strong>dass</strong> ein/e <strong class="dyn-job">Fotograf/in</strong> …“</li>
+              <li>„Ich möchte keinen Job als <strong class="dyn-job">Fotograf/in</strong>, <strong>weil</strong> …“</li>
+            </ul>
+          </div>
+
+          <div class="teacher-tip">
+            <strong>Teacher Tip:</strong> Gently tap your desk or raise a finger if the student forgets to send the verb to the end after <em>weil / dass</em>. Self-correction works great here!
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 9: GRAMMATIK 2 (SEIN / HABEN IM PRÄTERITUM) -->
+      <section class="stage" data-stage="9">
+        <div class="stage-title-row">
+          <div>
+            <span class="stage-tag">Phase 9 von 12 • 15 Min</span>
+            <h3 class="stage-heading">Grammatik 2: <em>sein</em> &amp; <em>haben</em> im Präteritum</h3>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Konjugationstabelle (Vergangenheit)</h3>
+          <table class="conj-table">
+            <thead>
+              <tr>
+                <th>Pronomen</th>
+                <th>sein → Präteritum (був/була)</th>
+                <th>haben → Präteritum (мав/мала)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>ich</strong></td><td><strong>war</strong></td><td><strong>hatte</strong></td></tr>
+              <tr><td><strong>du</strong></td><td><strong>warst</strong></td><td><strong>hattest</strong></td></tr>
+              <tr><td><strong>er / sie / es</strong></td><td><strong>war</strong></td><td><strong>hatte</strong></td></tr>
+              <tr><td><strong>wir</strong></td><td><strong>waren</strong></td><td><strong>hatten</strong></td></tr>
+              <tr><td><strong>ihr</strong></td><td><strong>wart</strong></td><td><strong>hattet</strong></td></tr>
+              <tr><td><strong>sie / Sie</strong></td><td><strong>waren</strong></td><td><strong>hatten</strong></td></tr>
+            </tbody>
+          </table>
+          <div class="teacher-tip">
+            <strong>Teacher Tip:</strong> Point out the easy pattern: <em>ich</em> and <em>er/sie/es</em> are identical (<strong>war / hatte</strong>), and <em>wir</em> and <em>sie/Sie</em> are identical (<strong>waren / hatten</strong>).
+          </div>
+        </div>
+
+        <!-- Practice A: Conjugation Gap-Fill -->
+        <div class="card">
+          <h3>Practice A (Controlled): <em>war</em> oder <em>hatte</em>? (8 Sätze)</h3>
+          <ol class="ex-list">
+            <li>Gestern <input type="text" class="inline-input wh-inp" data-ans="war" /> ich sehr müde nach der Schicht.</li>
+            <li><input type="text" class="inline-input wh-inp" data-ans="Hattest" /> du gestern viel Stress in der Schule?</li>
+            <li>Meine Chefin <input type="text" class="inline-input wh-inp" data-ans="hatte" /> eine tolle Idee für das Café.</li>
+            <li>Am Samstag <input type="text" class="inline-input wh-inp" data-ans="waren" /> wir im Büro und haben gearbeitet.</li>
+            <li>Wie <input type="text" class="inline-input wh-inp" data-ans="wart" /> ihr mit dem Praktikum zufrieden? — Super!</li>
+            <li>Er <input type="text" class="inline-input wh-inp" data-ans="war" /> pünktlich, aber er <input type="text" class="inline-input wh-inp" data-ans="hatte" /> keinen Kaffee.</li>
+            <li><input type="text" class="inline-input wh-inp" data-ans="Warst" /> du schon einmal in einer Bäckerei?</li>
+            <li>Die Kunden <input type="text" class="inline-input wh-inp" data-ans="hatten" /> viele Fragen.</li>
+          </ol>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="checkWH()">✓ Prüfen</button>
+            <span class="score-pill" id="whScore">Noch nicht geprüft</span>
+          </div>
+        </div>
+
+        <!-- Practice B: Präsens -> Präteritum -->
+        <div class="card">
+          <h3>Practice B (Controlled): Präsens → Präteritum (6 Sätze)</h3>
+          <p class="muted" style="margin-top:0;">Schreibe nur die richtige Vergangenheitsform (<em>war, waren, hatte, hatten</em>):</p>
+          <ol class="ex-list">
+            <li>Heute <strong>ist</strong> mein Job stressig. → Gestern <input type="text" class="inline-input p2p-inp" data-ans="war" /> mein Job stressig.</li>
+            <li>Heute <strong>hat</strong> Emma eine lange Schicht. → Gestern <input type="text" class="inline-input p2p-inp" data-ans="hatte" /> Emma eine lange Schicht.</li>
+            <li>Heute <strong>sind</strong> wir im Team glücklich. → Gestern <input type="text" class="inline-input p2p-inp" data-ans="waren" /> wir im Team glücklich.</li>
+            <li>Heute <strong>haben</strong> sie keine Pause. → Gestern <input type="text" class="inline-input p2p-inp" data-ans="hatten" /> sie keine Pause.</li>
+            <li>Heute <strong>ist</strong> der Chef krank. → Gestern <input type="text" class="inline-input p2p-inp" data-ans="war" /> der Chef krank.</li>
+            <li>Heute <strong>hast</strong> du viel Verantwortung. → Gestern <input type="text" class="inline-input p2p-inp" data-ans="hattest" /> du viel Verantwortung.</li>
+          </ol>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="checkP2P()">✓ Prüfen</button>
+            <span class="score-pill" id="p2pScore">Noch nicht geprüft</span>
+          </div>
+        </div>
+
+        <!-- Practice C: Connected Story -->
+        <div class="card">
+          <h3>Practice C (Semi-controlled): „Emmas erster Arbeitstag“ (8 Lücken)</h3>
+          <p style="line-height:2;font-size:14.5px;">
+            Mein erster Tag im Café
+            <input type="text" class="inline-input es-inp" data-ans="war" />
+            sehr aufregend. Ich
+            <input type="text" class="inline-input es-inp" data-ans="hatte" />
+            zuerst keine Ahnung, wo die Tassen stehen. Die anderen Mitarbeiter
+            <input type="text" class="inline-input es-inp" data-ans="waren" />
+            zum Glück sehr freundlich. Um 10 Uhr
+            <input type="text" class="inline-input es-inp" data-ans="hatten" />
+            wir eine riesige Schlange vor der Kasse! Es
+            <input type="text" class="inline-input es-inp" data-ans="war" />
+            echt hektisch, aber ich
+            <input type="text" class="inline-input es-inp" data-ans="hatte" />
+            trotzdem viel Spaß. Um 14 Uhr
+            <input type="text" class="inline-input es-inp" data-ans="war" />
+            meine Schicht endlich zu Ende. Am Abend
+            <input type="text" class="inline-input es-inp" data-ans="hatte" />
+            ich nur noch einen Wunsch: schlafen!
+          </p>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="checkES()">✓ Prüfen</button>
+            <span class="score-pill" id="esScore">Noch nicht geprüft</span>
+          </div>
+        </div>
+
+        <!-- Practice D: Error Spotter -->
+        <div class="card">
+          <h3>Practice D: Fehler-Check (4 Sätze)</h3>
+          <p class="muted" style="margin-top:0;">Wähle die richtige Korrektur für das falsche Wort:</p>
+          <ol class="ex-list">
+            <li>Gestern <strong>hatte</strong> ich sehr müde. → <select class="err2-sel" data-ans="war"><option value="">---</option><option value="war">war</option><option value="waren">waren</option><option value="hatten">hatten</option></select></li>
+            <li>Wir <strong>war</strong> am Samstag im Einkaufszentrum. → <select class="err2-sel" data-ans="waren"><option value="">---</option><option value="waren">waren</option><option value="wart">wart</option><option value="hatten">hatten</option></select></li>
+            <li><strong>Warst</strong> du am Wochenende einen Film geschaut / Zeit? → <em>(…du Zeit?)</em> <select class="err2-sel" data-ans="Hattest"><option value="">---</option><option value="Hattest">Hattest</option><option value="Warst">Warst</option><option value="Hatte">Hatte</option></select></li>
+            <li>Sie (Plural) <strong>hatte</strong> einen netten Chef. → <select class="err2-sel" data-ans="hatten"><option value="">---</option><option value="hatten">hatten</option><option value="hattest">hattest</option><option value="waren">waren</option></select></li>
+          </ol>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="checkErr2()">✓ Prüfen</button>
+            <span class="score-pill" id="err2Score">Noch nicht geprüft</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 10: SPEAKING 2 (ROLEPLAY INTERVIEW) -->
+      <section class="stage" data-stage="10">
+        <div class="stage-title-row">
+          <div>
+            <span class="stage-tag">Phase 10 von 12 • 8 Min</span>
+            <h3 class="stage-heading">Speaking 2: Job-Interview in der Vergangenheit</h3>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div class="card-soft" style="margin:0;">
+              <strong>👔 Lehrer/in = Chef / Chefin</strong>
+              <p class="muted" style="margin:4px 0 0 0;">Du führst ein kurzes Vorstellungsgespräch.</p>
+            </div>
+            <div class="card-soft" style="margin:0;border-color:var(--amber);background:var(--amber-soft);">
+              <strong>🌟 Schüler/in = Bewerber/in</strong>
+              <p class="muted" style="margin:4px 0 0 0;">Erzähle von deinem letzten Praktikum oder Schulprojekt!</p>
+            </div>
+          </div>
+
+          <ol class="ex-list" style="font-size:14.5px;line-height:1.8;">
+            <li><strong>„Wie war dein letztes Praktikum oder Schulprojekt?“</strong><br><span class="muted">Hilfe: <em>Es <strong>war</strong> …, weil …</em></span></li>
+            <li><strong>„Welche Aufgaben hattest du dort?“</strong><br><span class="muted">Hilfe: <em>Ich <strong>hatte</strong> die Aufgabe, …</em></span></li>
+            <li><strong>„Waren die Kollegen oder Mitschüler nett?“</strong><br><span class="muted">Hilfe: <em>Ja, sie <strong>waren</strong> …, und ich glaube, <strong>dass</strong> …</em></span></li>
+            <li><strong>„Hattest du auch Stress?“</strong><br><span class="muted">Hilfe: <em>Ja, ich <strong>hatte</strong> Stress, <strong>weil</strong> … / Nein, ich <strong>hatte</strong> keinen Stress.</em></span></li>
+            <li><strong>„Warum sollen wir dich für diesen Job nehmen?“</strong><br><span class="muted">Hilfe: <em>Ich passe gut ins Team, <strong>weil</strong> … / Ich weiß, <strong>dass</strong> …</em></span></li>
+          </ol>
+
+          <div class="teacher-tip">
+            <strong>Teacher Tip:</strong> Keep the tone playful and encouraging. End with: <em>„Herzlichen Glückwunsch, Sie haben den Job!“</em>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 11: WRAP-UP -->
+      <section class="stage" data-stage="11">
+        <div class="stage-title-row">
+          <div>
+            <span class="stage-tag">Phase 11 von 12 • 4 Min</span>
+            <h3 class="stage-heading">Reflexion &amp; Check-out (3-2-1)</h3>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div>
+              <label style="font-weight:700;color:var(--navy);">3 neue Wörter von heute:</label>
+              <input type="text" class="wide-input" placeholder="z. B. das Praktikum, die Schicht, abwechslungsreich" />
+            </div>
+            <div>
+              <label style="font-weight:700;color:var(--navy);">2 Sätze, die ich jetzt sagen kann (mit weil / dass oder war / hatte):</label>
+              <textarea rows="2" class="wide-input" placeholder="1. …  2. …"></textarea>
+            </div>
+            <div>
+              <label style="font-weight:700;color:var(--navy);">1 Beruf, den ich heute interessant fand:</label>
+              <input type="text" class="wide-input" placeholder="z. B. Game-Entwickler/in" />
+            </div>
+            <div class="card-soft" style="margin:4px 0 0 0;">
+              <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:6px;">
+                <span>Wie sicher fühlst du dich heute?</span>
+                <span id="confLabel" style="color:var(--amber);">80%</span>
+              </div>
+              <input type="range" min="10" max="100" value="80" style="width:100%;" oninput="document.getElementById('confLabel').textContent = this.value + '%'" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 12: HOMEWORK -->
+      <section class="stage" data-stage="12">
+        <div class="stage-title-row">
+          <div>
+            <span class="stage-tag">Phase 12 von 12 • Hausaufgabe</span>
+            <h3 class="stage-heading">Deine Hausaufgabe</h3>
+          </div>
+          <button class="btn btn-amber" onclick="copyHomework()">📋 Hausaufgabe kopieren</button>
+        </div>
+
+        <div class="card" id="homeworkCard">
+          <h3>Aufgabe 1: Traumberuf oder Job der Eltern (6–8 Sätze)</h3>
+          <p style="margin-top:0;">Schreibe einen kurzen Text über deinen Traumberuf oder den Job von einem Elternteil. Benutze mindestens <strong>4 Job-Wörter</strong>, einmal <strong>weil</strong> und einmal <strong>dass</strong>.</p>
+
+          <h3 style="margin-top:16px;">Aufgabe 2: Mein letztes Wochenende (4 Sätze)</h3>
+          <p style="margin-top:0;">Schreibe 4 Sätze über dein letztes Wochenende mit <strong>war / warst / waren</strong> und <strong>hatte / hattest / hatten</strong>.</p>
+
+          <h3 style="margin-top:16px;">Aufgabe 3 (Optional): Kurze Sprachnachricht (30–45 Sek.)</h3>
+          <p style="margin-top:0;margin-bottom:0;">Erzähle kurz: <em>„Was war dein letzter Stress-Tag in der Schule und warum?“</em></p>
+        </div>
+      </section>
+
+      <!-- Bottom Pager -->
+      <div class="stage-pager">
+        <button class="btn btn-secondary" id="prevBtn" onclick="stepStage(-1)">← Zurück</button>
+        <span class="muted" id="pagerInfo" style="font-size:12.5px;font-weight:600;">Phase 1 von 12</span>
+        <button class="btn btn-primary" id="nextBtn" onclick="stepStage(1)">Weiter →</button>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast">Kopiert!</div>
+
+  <script>
+    /* =====================================================================
+       STATE & NAVIGATION
+       ===================================================================== */
+    const STAGES = [
+      "Warm-up: Blitz-Check",
+      "Lead-in: Berufe heute",
+      "Wortschatz & Übungen",
+      "Pre-reading",
+      "Reading: Emma (16)",
+      "Post-reading",
+      "Grammatik: weil & dass",
+      "Speaking 1: Ranking",
+      "Grammatik: war & hatte",
+      "Speaking 2: Interview",
+      "Wrap-up: 3-2-1",
+      "Hausaufgabe"
+    ];
+
+    let currentStage = 1;
+    const visitedStages = new Set([1]);
+
+    function initNavigation() {
+      const nav = document.getElementById("sidebarNav");
+      const mob = document.getElementById("mobileStageSelect");
+      nav.innerHTML = STAGES.map((label, i) => `
+        <button class="nav-btn ${i === 0 ? 'active' : ''}" data-nav="${i + 1}" onclick="goToStage(${i + 1})">
+          <span class="nav-num">${i + 1}</span>
+          <span>${label}</span>
+        </button>
+      `).join("");
+      mob.innerHTML = STAGES.map((label, i) => `<option value="${i + 1}">${i + 1}. ${label}</option>`).join("");
+    }
+
+    function goToStage(num) {
+      currentStage = Math.max(1, Math.min(STAGES.length, num));
+      visitedStages.add(currentStage);
+
+      document.querySelectorAll(".stage").forEach(sec => {
+        sec.classList.toggle("active", Number(sec.dataset.stage) === currentStage);
+      });
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        const n = Number(btn.dataset.nav);
+        btn.classList.toggle("active", n === currentStage);
+        btn.classList.toggle("done", visitedStages.has(n) && n !== currentStage);
+      });
+
+      document.getElementById("mobileStageSelect").value = String(currentStage);
+      document.getElementById("progressText").textContent = `${currentStage} / ${STAGES.length}`;
+      document.getElementById("progressFill").style.width = `${(currentStage / STAGES.length) * 100}%`;
+      document.getElementById("pagerInfo").textContent = `Phase ${currentStage} von ${STAGES.length}`;
+      document.getElementById("prevBtn").disabled = currentStage === 1;
+      document.getElementById("nextBtn").disabled = currentStage === STAGES.length;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function stepStage(delta) {
+      goToStage(currentStage + delta);
+    }
+
+    function toggleTeacherMode() {
+      const on = document.body.classList.toggle("teacher-mode");
+      document.getElementById("teacherToggle").classList.toggle("on", on);
+      document.getElementById("mobileTeacherBtn").textContent = on ? "Teacher: ON" : "Teacher Mode";
+      showToast(on ? "Teacher Mode aktiviert: Lösungen sichtbar" : "Teacher Mode deaktiviert");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window.__toastT);
+      window.__toastT = setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    /* =====================================================================
+       STAGE 1: PRIORITY CARDS
+       ===================================================================== */
+    const priorities = [
+      { label: "viel Geld verdienen", icon: "💶", level: 2 },
+      { label: "kreativ sein", icon: "🎨", level: 3 },
+      { label: "im Team arbeiten", icon: "🤝", level: 2 },
+      { label: "von zu Hause arbeiten", icon: "💻", level: 1 },
+      { label: "Menschen helfen", icon: "❤️", level: 2 },
+      { label: "flexible Zeiten", icon: "⏰", level: 3 }
+    ];
+
+    function renderPriorities() {
+      const grid = document.getElementById("priorityGrid");
+      grid.innerHTML = priorities.map((p, i) => `
+        <div class="priority-card level-${p.level}" onclick="cyclePriority(${i})">
+          <span style="font-weight:700;font-size:14px;">${p.icon} ${p.label}</span>
+          <span class="stars">${"★".repeat(p.level)}${"☆".repeat(3 - p.level)}</span>
+        </div>
+      `).join("");
+    }
+
+    function cyclePriority(i) {
+      priorities[i].level = priorities[i].level >= 3 ? 1 : priorities[i].level + 1;
+      renderPriorities();
+    }
+
+    /* =====================================================================
+       STAGE 3: VOCABULARY & EXERCISES
+       ===================================================================== */
+    const vocabList = [
+      { word: "der Traumberuf", def: "der Job, den man am allerliebsten machen möchte (робота мрії)" },
+      { word: "die Ausbildung", def: "einen Beruf nach der Schule lernen (професійна освіта)" },
+      { word: "das Praktikum", def: "kurze Zeit in einer Firma arbeiten und lernen (стажування)" },
+      { word: "verdienen", def: "Geld für seine Arbeit bekommen (заробляти)" },
+      { word: "die Schicht", def: "die Arbeitszeit, z. B. 7–14 Uhr (робоча зміна)" },
+      { word: "der Kunde / die Kundin", def: "eine Person, die etwas kauft (клієнт / клієнтка)" },
+      { word: "die Verantwortung", def: "auf etwas Wichtiges gut aufpassen müssen (відповідальність)" },
+      { word: "stressig", def: "mit viel Druck und wenig Zeit (стресовий)" },
+      { word: "abwechslungsreich", def: "nicht immer gleich, sondern interessant (різноманітний)" },
+      { word: "der Chef / die Chefin", def: "die Person, die die Arbeit leitet (керівник / керівниця)" },
+      { word: "im Team arbeiten", def: "zusammen mit Kollegen arbeiten (працювати в команді)" },
+      { word: "selbstständig sein", def: "allein entscheiden und arbeiten (бути самостійним)" }
+    ];
+
+    function renderVocab() {
+      const grid = document.getElementById("vocabGrid");
+      grid.innerHTML = vocabList.map(v => `
+        <div class="vocab-card" onclick="this.classList.toggle('revealed')">
+          <div class="vocab-word">${v.word}</div>
+          <div class="vocab-hint">Klicken für Bedeutung →</div>
+          <div class="vocab-def">${v.def}</div>
+        </div>
+      `).join("");
+    }
+
+    function revealAllVocab() {
+      const cards = Array.from(document.querySelectorAll(".vocab-card"));
+      const shouldReveal = cards.some(c => !c.classList.contains("revealed"));
+      cards.forEach(c => c.classList.toggle("revealed", shouldReveal));
+    }
+
+    const matchItems = [
+      { word: "1. der Traumberuf", ans: "b" },
+      { word: "2. die Ausbildung", ans: "d" },
+      { word: "3. das Praktikum", ans: "a" },
+      { word: "4. verdienen", ans: "f" },
+      { word: "5. die Schicht", ans: "c" },
+      { word: "6. der Kunde", ans: "e" },
+      { word: "7. die Verantwortung", ans: "h" },
+      { word: "8. abwechslungsreich", ans: "g" }
+    ];
+
+    const matchDefs = [
+      { key: "a", text: "a) kurz in einer Firma schnuppern" },
+      { key: "b", text: "b) der liebste Beruf der Welt" },
+      { key: "c", text: "c) Arbeitszeit (z. B. morgens)" },
+      { key: "d", text: "d) Beruf nach der Schule lernen" },
+      { key: "e", text: "e) kauft etwas im Laden/Café" },
+      { key: "f", text: "f) Geld für Arbeit bekommen" },
+      { key: "g", text: "g) immer anders, nie langweilig" },
+      { key: "h", text: "h) für etwas Wichtige sorgen" }
+    ];
+
+    function renderMatching() {
+      const box = document.getElementById("matchContainer");
+      const opts = `<option value="">--- wählen ---</option>` + matchDefs.map(d => `<option value="${d.key}">${d.text}</option>`).join("");
+      box.innerHTML = matchItems.map(item => `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surface-soft);padding:8px 12px;border-radius:8px;font-size:13px;">
+          <strong>${item.word}</strong>
+          <select class="match-sel" data-ans="${item.ans}" style="max-width:210px;">${opts}</select>
+        </div>
+      `).join("");
+    }
+
+    function setScore(id, ok, total) {
+      const el = document.getElementById(id);
+      el.textContent = `${ok} / ${total} richtig`;
+      el.className = "score-pill " + (ok === total ? "good" : "warn");
+    }
+
+    function norm(s) {
+      return (s || "").trim().toLowerCase().replace(/[.!?]+$/g, "").replace(/\s+/g, " ");
+    }
+
+    function checkMatching() {
+      const sels = document.querySelectorAll(".match-sel");
+      let ok = 0;
+      sels.forEach(s => {
+        s.classList.remove("is-correct", "is-wrong");
+        if (s.value === s.dataset.ans) { s.classList.add("is-correct"); ok++; }
+        else { s.classList.add("is-wrong"); }
+      });
+      setScore("matchScore", ok, sels.length);
+    }
+
+    function checkLukas() {
+      const inps = document.querySelectorAll(".lukas-inp");
+      let ok = 0;
+      inps.forEach(i => {
+        i.classList.remove("is-correct", "is-wrong");
+        if (norm(i.value) === norm(i.dataset.ans)) { i.classList.add("is-correct"); ok++; }
+        else { i.classList.add("is-wrong"); }
+      });
+      setScore("lukasScore", ok, inps.length);
+    }
+
+    /* =====================================================================
+       STAGE 5 & 6: READING HIGHLIGHTS + RICHTIG/FALSCH
+       ===================================================================== */
+    function toggleHighlights() {
+      const on = document.body.classList.toggle("show-highlights");
+      document.getElementById("hlBtn").textContent = on ? "✕ Markierung ausblenden" : "✨ Wörter & Grammatik markieren";
+    }
+
+    const rfData = [
+      { q: "1. Emma arbeitet jeden Montag in einer Bäckerei.", ans: false },
+      { q: "2. Ihr erster Arbeitstag war aufregend und etwas stressig.", ans: true },
+      { q: "3. Ihre Kollegen waren sehr freundlich.", ans: true },
+      { q: "4. Ihre Schicht beginnt um 10 Uhr morgens.", ans: false },
+      { q: "5. Emma findet den Job abwechslungsreich.", ans: true },
+      { q: "6. Ihr Traumberuf ist Bäckerin.", ans: false }
+    ];
+    const rfChoices = {};
+
+    function renderRF() {
+      document.getElementById("rfList").innerHTML = rfData.map((r, i) => `
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:8px 12px;border-radius:8px;background:var(--surface-soft);font-size:14px;">
+          <span>${r.q}</span>
+          <span class="tf-group">
+            <button type="button" class="tf-btn" id="rf-${i}-t" onclick="pickRF(${i}, true)">Richtig</button>
+            <button type="button" class="tf-btn" id="rf-${i}-f" onclick="pickRF(${i}, false)">Falsch</button>
+          </span>
+        </div>
+      `).join("");
+    }
+
+    function pickRF(i, val) {
+      rfChoices[i] = val;
+      document.getElementById(`rf-${i}-t`).className = "tf-btn" + (val === true ? " selected" : "");
+      document.getElementById(`rf-${i}-f`).className = "tf-btn" + (val === false ? " selected" : "");
+    }
+
+    function checkRF() {
+      let ok = 0;
+      rfData.forEach((r, i) => {
+        const chosen = rfChoices[i];
+        const bt = document.getElementById(`rf-${i}-t`);
+        const bf = document.getElementById(`rf-${i}-f`);
+        bt.className = "tf-btn";
+        bf.className = "tf-btn";
+        if (chosen === undefined) return;
+        const btn = chosen ? bt : bf;
+        if (chosen === r.ans) { btn.classList.add("ok"); ok++; }
+        else { btn.classList.add("bad"); }
+      });
+      setScore("rfScore", ok, rfData.length);
+    }
+
+    /* =====================================================================
+       STAGE 7: WEIL & DASS EXERCISES
+       ===================================================================== */
+    const weilOrderItems = [
+      { prompt: "Ich bleibe hier, ...", a: "weil ich ein gutes Team habe.", b: "weil ich habe ein gutes Team.", ans: "a" },
+      { prompt: "Sie denkt, ...", a: "dass der Chef ist sehr nett.", b: "dass der Chef sehr nett ist.", ans: "b" },
+      { prompt: "Wir lernen heute, ...", a: "weil wir morgen einen Test schreiben.", b: "weil wir schreiben morgen einen Test.", ans: "a" },
+      { prompt: "Er hofft, ...", a: "dass er bekommt das Praktikum.", b: "dass er das Praktikum bekommt.", ans: "b" },
+      { prompt: "Lina lächelt, ...", a: "weil die Schicht endlich vorbei ist.", b: "weil die Schicht ist endlich vorbei.", ans: "a" }
+    ];
+
+    function renderWeilOrder() {
+      document.getElementById("weilOrderList").innerHTML = weilOrderItems.map((item, i) => `
+        <li>
+          ${item.prompt}
+          <select class="wo-sel" data-ans="${item.ans}" style="margin-left:6px;max-width:100%;">
+            <option value="">--- auswählen ---</option>
+            <option value="a">${item.a}</option>
+            <option value="b">${item.b}</option>
+          </select>
+        </li>
+      `).join("");
+    }
+
+    function checkWeilOrder() {
+      const sels = document.querySelectorAll(".wo-sel");
+      let ok = 0;
+      sels.forEach(s => {
+        s.classList.remove("is-correct", "is-wrong");
+        if (s.value === s.dataset.ans) { s.classList.add("is-correct"); ok++; }
+        else { s.classList.add("is-wrong"); }
+      });
+      setScore("weilOrderScore", ok, sels.length);
+    }
+
+    function checkWeilDass() {
+      const sels = document.querySelectorAll(".wd-sel");
+      let ok = 0;
+      sels.forEach(s => {
+        s.classList.remove("is-correct", "is-wrong");
+        if (s.value === s.dataset.ans) { s.classList.add("is-correct"); ok++; }
+        else { s.classList.add("is-wrong"); }
+      });
+      setScore("wdScore", ok, sels.length);
+    }
+
+    function checkSB() {
+      const inps = document.querySelectorAll(".sb-inp");
+      let ok = 0;
+      inps.forEach(i => {
+        i.classList.remove("is-correct", "is-wrong");
+        if (norm(i.value) === norm(i.dataset.ans)) { i.classList.add("is-correct"); ok++; }
+        else { i.classList.add("is-wrong"); }
+      });
+      setScore("sbScore", ok, inps.length);
+    }
+
+    function showSBAnswers() {
+      document.querySelectorAll(".sb-inp").forEach(i => {
+        i.value = i.dataset.ans;
+        i.classList.remove("is-wrong");
+        i.classList.add("is-correct");
+      });
+      setScore("sbScore", 5, 5);
+    }
+
+    function checkGD1() {
+      const inps = document.querySelectorAll(".gd1-inp");
+      let ok = 0;
+      inps.forEach(i => {
+        i.classList.remove("is-correct", "is-wrong");
+        if (norm(i.value) === norm(i.dataset.ans)) { i.classList.add("is-correct"); ok++; }
+        else { i.classList.add("is-wrong"); }
+      });
+      setScore("gd1Score", ok, inps.length);
+    }
+
+    /* =====================================================================
+       STAGE 8: SPEAKING JOB CHIPS
+       ===================================================================== */
+    const speakingJobs = ["Fotograf/in", "Tierärztin", "Content Creator", "Game-Entwickler/in", "Barista", "Pilot/in"];
+
+    function renderSpeakingChips() {
+      const wrap = document.getElementById("speakingJobChips");
+      wrap.innerHTML = speakingJobs.map((j, idx) => `
+        <button type="button" class="btn ${idx === 0 ? 'btn-primary' : 'btn-secondary'}" onclick="selectJob(this, '${j}')">${j}</button>
+      `).join("");
+    }
+
+    function selectJob(btn, job) {
+      document.querySelectorAll("#speakingJobChips .btn").forEach(b => b.className = "btn btn-secondary");
+      btn.className = "btn btn-primary";
+      document.getElementById("selectedJobLabel").textContent = job;
+      document.querySelectorAll(".dyn-job").forEach(el => el.textContent = job);
+    }
+
+    /* =====================================================================
+       STAGE 9: WAR & HATTE EXERCISES
+       ===================================================================== */
+    function checkInputs(selector, scoreId) {
+      const inps = document.querySelectorAll(selector);
+      let ok = 0;
+      inps.forEach(i => {
+        i.classList.remove("is-correct", "is-wrong");
+        if (norm(i.value) === norm(i.dataset.ans)) { i.classList.add("is-correct"); ok++; }
+        else { i.classList.add("is-wrong"); }
+      });
+      setScore(scoreId, ok, inps.length);
+    }
+
+    function checkWH() { checkInputs(".wh-inp", "whScore"); }
+    function checkP2P() { checkInputs(".p2p-inp", "p2pScore"); }
+    function checkES() { checkInputs(".es-inp", "esScore"); }
+
+    function checkErr2() {
+      const sels = document.querySelectorAll(".err2-sel");
+      let ok = 0;
+      sels.forEach(s => {
+        s.classList.remove("is-correct", "is-wrong");
+        if (s.value === s.dataset.ans) { s.classList.add("is-correct"); ok++; }
+        else { s.classList.add("is-wrong"); }
+      });
+      setScore("err2Score", ok, sels.length);
+    }
+
+    /* =====================================================================
+       STAGE 12: COPY HOMEWORK & GLOBAL RESET
+       ===================================================================== */
+    function copyHomework() {
+      const text = `Hausaufgabe (Deutsch A2 – Berufe & Zukunfts-Check):\n\n1. Schreibe 6–8 Sätze über deinen Traumberuf oder den Job von einem Elternteil. Benutze mindestens 4 Job-Wörter, einmal „weil“ und einmal „dass“.\n2. Schreibe 4 Sätze über dein letztes Wochenende mit „war / warst / waren“ und „hatte / hattest / hatten“.\n3. (Optional) Sprachnachricht (30–45 Sek.): Was war dein letzter Stress-Tag in der Schule und warum?`;
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Hausaufgabe in die Zwischenablage kopiert!");
+      } catch (e) {
+        showToast("Kopieren fehlgeschlagen — bitte manuell markieren.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function resetAll() {
+      document.querySelectorAll('input[type="text"], textarea').forEach(el => {
+        el.value = "";
+        el.classList.remove("is-correct", "is-wrong");
+      });
+      document.querySelectorAll('select').forEach(sel => {
+        if (sel.id === "mobileStageSelect") return;
+        sel.selectedIndex = 0;
+        sel.classList.remove("is-correct", "is-wrong");
+      });
+      document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+      document.querySelectorAll(".score-pill").forEach(sp => {
+        sp.textContent = "Noch nicht geprüft";
+        sp.className = "score-pill";
+      });
+      Object.keys(rfChoices).forEach(k => delete rfChoices[k]);
+      renderRF();
+      document.querySelectorAll(".vocab-card.revealed").forEach(c => c.classList.remove("revealed"));
+      showToast("Alle Eingaben wurden zurückgesetzt.");
+    }
+
+    // Boot
+    initNavigation();
+    renderPriorities();
+    renderVocab();
+    renderMatching();
+    renderRF();
+    renderWeilOrder();
+    renderSpeakingChips();
+  </script>
+</body>
+</html>
